@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stories - ImmersedWithMartin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+<h1>ImmersedWithMartin</h1>
+<nav class="header-nav">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="writing-tips-blog.html">Writing Tips</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<main class="main-content">
+<div class="stories-list-container">
+
+<article class="page-title-section">
+<span class="subheading-top">Fiction Hub</span>
+<h2 class="subheading-main">Stories Collection</h2>
+<p class="stories-intro-text">Welcome to my story collection, where I explore game worlds through fictional stories, characters, and imaginative scenarios. Browse the categories below to find a story to read.</p>
+</article>
+
+<!-- Interactive Story Finder -->
+<section class="story-finder">
+<h2>Find a Story</h2>
+<p>Use the filters below to explore stories by category or game.</p>
+
+<label for="story-type">Submission Type:</label>
+<select id="story-type">
+<option value="all">All Types</option>
+<option value="fan-fiction">Fan Fiction</option>
+<option value="headcanon">Headcanons &amp; Theories</option>
+</select>
+
+<label for="game-filter">Game:</label>
+<select id="game-filter">
+<option value="all">All Games</option>
+<option value="skyrim">Skyrim</option>
+<option value="fallout">Fallout</option>
+<option value="bloodborne">Bloodborne</option>
+</select>
+
+<label for="story-search">Search Stories:</label>
+<input type="text" id="story-search" placeholder="Search by story title...">
+
+<p id="no-results" hidden>
+No stories found. Try changing your filters.
+</p>
+</section>
+
+<div class="story-straight-box" data-type="fan-fiction" data-game="skyrim">
+<h3>Type 1: Short Stories</h3>
+<p>Short fictional stories inspired by the worlds, characters, and atmosphere of video games.</p>
+<div class="story-card-action">
+<a href="story1.html" class="blog-read-btn">Read Skyrim</a>
+</div>
+</div>
+
+<div class="story-straight-box" data-type="fan-fiction" data-game="bloodborne">
+<h3>Type 2: Character Stories</h3>
+<p>Stories focused on character experiences, personal struggles, and events within fictional game worlds.</p>
+<div class="story-card-action">
+<a href="story2.html" class="blog-read-btn">A Hunter's Fate</a>
+</div>
+</div>
+
+<div class="story-straight-box" data-type="headcanon" data-game="fallout">
+<h3>Type 3: Worldbuilding Stories</h3>
+<p>Stories that explore the history, locations, atmosphere, and hidden details of fictional worlds.</p>
+<div class="story-card-action">
+<a href="story3.html" class="blog-read-btn">Echoes Beneath</a>
+</div>
+</div>
+
+</div>
+</main>
+
+<footer class="site-footer">
+<span class="footer-name">ImmersedWithMartin</span>
+<p class="footer-copyright">© 2026 ImmersedWithMartin - All Game Worlds Welcome</p>
+</footer>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
+

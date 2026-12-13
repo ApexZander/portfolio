@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact The Grid moderators for support, clan verification, or tournament inquiries.">
+  <title>Contact | THE GRID</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="cyber-navbar">
+    <nav class="grid-container navbar-wrap" aria-label="Primary Navigation">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/logo.svg" alt="The Grid Home" height="42">
+      </a>
+
+      <div class="header-actions">
+        <details class="nav-dropdown">
+          <summary class="cyber-btn cyber-btn-outline nav-dropdown-toggle" aria-label="Toggle site navigation">
+            <span>&#9776; Menu</span>
+            <span class="dropdown-caret" aria-hidden="true">&#9662;</span>
+          </summary>
+          <ul class="nav-dropdown-menu">
+            <li><a class="cyber-nav-link" href="index.html">Home</a></li>
+            <li><a class="cyber-nav-link" href="about.html">About</a></li>
+            <li><a class="cyber-nav-link" href="services.html">Services</a></li>
+            <li><a class="cyber-nav-link" href="faq.html">FAQ</a></li>
+            <li><a class="cyber-nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+          </ul>
+        </details>
+
+        <a href="index.html" class="cyber-btn cyber-btn-primary" style="text-decoration:none;">
+          + New Post
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-strip">
+    <div class="grid-container hero-flex">
+      <div>
+        <span class="cyber-badge">COMMS RELAY // CONTACT</span>
+        <h1 class="hero-title">Ping <span class="text-cyan">Grid Ops</span></h1>
+        <p class="text-light-muted hero-sub">Send a direct transmission for moderation support, clan tags, or event hosting.</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="grid-container main-wrap">
+    <div class="cyber-card p-3">
+      <h2 class="text-cyan" style="margin-top:0;">// DIRECT TRANSMISSION FORM</h2>
+      <form id="contactForm" class="modal-form" style="padding:0;">
+        <div class="field-group">
+          <label for="contactName" class="field-label">Handle / Name</label>
+          <input type="text" class="cyber-input" id="contactName" placeholder="e.g. CyberValkyrie" required>
+        </div>
+
+        <div class="field-group">
+          <label for="contactEmail" class="field-label">Return Email</label>
+          <input type="email" class="cyber-input" id="contactEmail" placeholder="runner@sector07.net" required>
+        </div>
+
+        <div class="field-group">
+          <label for="contactTopic" class="field-label">Topic</label>
+          <select class="cyber-input" id="contactTopic">
+            <option value="General Inquiry">General Inquiry</option>
+            <option value="Clan / Guild Verification">Clan / Guild Verification</option>
+            <option value="Tournament & Event Ops">Tournament &amp; Event Ops</option>
+            <option value="Moderation Support">Moderation Support</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="contactMessage" class="field-label">Message</label>
+          <textarea class="cyber-input" id="contactMessage" rows="4" placeholder="Enter your message..." required></textarea>
+        </div>
+
+        <div>
+          <button type="submit" class="cyber-btn cyber-btn-primary">Send Transmission</button>
+        </div>
+
+        <p id="contactStatus" class="small text-cyan mb-0" aria-live="polite"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="cyber-footer">
+    <div class="grid-container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" height="28" aria-hidden="true">
+        <span class="text-light-muted">THE GRID // Cyberpunk &amp; Synthwave Gaming Community</span>
+      </div>
+      <nav aria-label="Footer Navigation" class="footer-links">
+        <a href="index.html" class="text-light-muted">Home</a>
+        <a href="about.html" class="text-light-muted">About</a>
+        <a href="services.html" class="text-light-muted">Services</a>
+        <a href="faq.html" class="text-light-muted">FAQ</a>
+        <a href="contact.html" class="text-cyan">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const navDropdown = document.querySelector('.nav-dropdown');
+    document.addEventListener('click', function (e) {
+      if (navDropdown && !navDropdown.contains(e.target)) navDropdown.removeAttribute('open');
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatus');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const handle = document.getElementById('contactName').value.trim();
+        contactStatus.textContent = 'Transmission received, ' + handle + '. Grid Ops will respond within 24 hours.';
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>
+

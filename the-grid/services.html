@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore community services on The Grid including clan hubs, tournament brackets, and dedicated server listings.">
+  <title>Services | THE GRID</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="cyber-navbar">
+    <nav class="grid-container navbar-wrap" aria-label="Primary Navigation">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/logo.svg" alt="The Grid Home" height="42">
+      </a>
+
+      <div class="header-actions">
+        <details class="nav-dropdown">
+          <summary class="cyber-btn cyber-btn-outline nav-dropdown-toggle" aria-label="Toggle site navigation">
+            <span>&#9776; Menu</span>
+            <span class="dropdown-caret" aria-hidden="true">&#9662;</span>
+          </summary>
+          <ul class="nav-dropdown-menu">
+            <li><a class="cyber-nav-link" href="index.html">Home</a></li>
+            <li><a class="cyber-nav-link" href="about.html">About</a></li>
+            <li><a class="cyber-nav-link active" aria-current="page" href="services.html">Services</a></li>
+            <li><a class="cyber-nav-link" href="faq.html">FAQ</a></li>
+            <li><a class="cyber-nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </details>
+
+        <a href="index.html" class="cyber-btn cyber-btn-primary" style="text-decoration:none;">
+          + New Post
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero-strip">
+    <div class="grid-container hero-flex">
+      <div>
+        <span class="cyber-badge">GRID NETWORK // COMMUNITY SERVICES</span>
+        <h1 class="hero-title">Squad Tools &amp; <span class="text-cyan">Server Ops</span></h1>
+        <p class="text-light-muted hero-sub">Everything your guild, tournament organizer, or modding crew needs to stay connected.</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="grid-container main-wrap">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem;">
+      <article class="cyber-card p-3 d-flex flex-column justify-content-between">
+        <div>
+          <span class="cyber-badge">TIER 01 // FREE</span>
+          <h2 class="text-white mt-2 mb-1">Open Forum &amp; LFG</h2>
+          <p class="small text-light-muted">Publish gameplay logs, post hardware build guides, vote on top threads, and recruit teammates across all four genre channels.</p>
+        </div>
+        <a href="index.html" class="cyber-btn cyber-btn-outline mt-3" style="text-align:center; text-decoration:none;">Enter Feed</a>
+      </article>
+
+      <article class="cyber-card p-3 d-flex flex-column justify-content-between">
+        <div>
+          <span class="cyber-badge">TIER 02 // CLAN HUB</span>
+          <h2 class="text-cyan mt-2 mb-1">Guild &amp; Mod Showcases</h2>
+          <p class="small text-light-muted">Pinned recruitment threads, verified creator tags, and dedicated patch-note changelogs for active gaming clans and mod teams.</p>
+        </div>
+        <a href="contact.html" class="cyber-btn cyber-btn-primary mt-3" style="text-align:center; text-decoration:none;">Request Clan Tag</a>
+      </article>
+
+      <article class="cyber-card p-3 d-flex flex-column justify-content-between">
+        <div>
+          <span class="cyber-badge">TIER 03 // EVENTS</span>
+          <h2 class="text-white mt-2 mb-1">Weekend Bracket Ops</h2>
+          <p class="small text-light-muted">Community-hosted arena tournaments, speedrun leaderboards, and featured spot highlights on Sector 07.</p>
+        </div>
+        <a href="contact.html" class="cyber-btn cyber-btn-outline mt-3" style="text-align:center; text-decoration:none;">Host an Event</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="cyber-footer">
+    <div class="grid-container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" height="28" aria-hidden="true">
+        <span class="text-light-muted">THE GRID // Cyberpunk &amp; Synthwave Gaming Community</span>
+      </div>
+      <nav aria-label="Footer Navigation" class="footer-links">
+        <a href="index.html" class="text-light-muted">Home</a>
+        <a href="about.html" class="text-light-muted">About</a>
+        <a href="services.html" class="text-cyan">Services</a>
+        <a href="faq.html" class="text-light-muted">FAQ</a>
+        <a href="contact.html" class="text-light-muted">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const navDropdown = document.querySelector('.nav-dropdown');
+    document.addEventListener('click', function (e) {
+      if (navDropdown && !navDropdown.contains(e.target)) navDropdown.removeAttribute('open');
+    });
+  </script>
+</body>
+</html>
+

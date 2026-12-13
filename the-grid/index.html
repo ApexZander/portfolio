@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Grid is a cyberpunk and synthwave gaming community forum to share gameplay clips, hardware builds, reviews, and squad stories.">
+  <meta name="keywords" content="The Grid, gaming forum, cyberpunk gaming, synthwave, gaming community, game reviews">
+  <title>THE GRID | Cyberpunk &amp; Synthwave Gaming Community</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-feed" class="skip-link">Skip to main forum feed</a>
+
+  <!-- Top Navigation Header with Dropdown Menu -->
+  <header class="cyber-navbar">
+    <nav class="grid-container navbar-wrap" aria-label="Primary Navigation">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/logo.svg" alt="The Grid Home" height="42">
+      </a>
+
+      <div class="header-actions">
+        <details class="nav-dropdown">
+          <summary class="cyber-btn cyber-btn-outline nav-dropdown-toggle" aria-label="Toggle site navigation">
+            <span>&#9776; Menu</span>
+            <span class="dropdown-caret" aria-hidden="true">&#9662;</span>
+          </summary>
+          <ul class="nav-dropdown-menu">
+            <li><a class="cyber-nav-link active" aria-current="page" href="index.html">Home</a></li>
+            <li><a class="cyber-nav-link" href="about.html">About</a></li>
+            <li><a class="cyber-nav-link" href="services.html">Services</a></li>
+            <li><a class="cyber-nav-link" href="faq.html">FAQ</a></li>
+            <li><a class="cyber-nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </details>
+
+        <button type="button" class="cyber-btn cyber-btn-primary" id="openPostModalBtn">
+          + New Post
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Compact Hero Strip -->
+  <section class="hero-strip">
+    <div class="grid-container hero-flex">
+      <div>
+        <span class="cyber-badge">SYSTEM ONLINE // SECTOR 07</span>
+        <h1 class="hero-title">Welcome to <span class="text-cyan">THE GRID</span></h1>
+        <p class="text-light-muted hero-sub">Broadcast gameplay logs, rate builds, and connect with players across every neon-lit universe.</p>
+      </div>
+      <div class="cyber-stat-box">
+        <div>
+          <span class="stat-label">ACTIVE NODES</span>
+          <strong class="text-cyan stat-val" id="statPosts">4</strong>
+        </div>
+        <div class="stat-divider"></div>
+        <div>
+          <span class="stat-label">SIGNAL STATUS</span>
+          <strong class="text-synth-pink stat-val">OPTIMAL</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Streamlined Main Feed -->
+  <main id="main-feed" class="grid-container main-wrap">
+    <!-- Unified Search, Channel Pills & Sort Toolbar -->
+    <section class="cyber-card control-bar" aria-label="Filter and search forum posts">
+      <div class="control-top">
+        <label for="searchInput" class="sr-only">Search posts on The Grid</label>
+        <input id="searchInput" class="cyber-input search-field" type="search" placeholder="Search transmissions, games, or tags..." aria-label="Search transmissions">
+
+        <div class="sort-controls" role="group" aria-label="Sort posts">
+          <button type="button" class="cyber-btn cyber-btn-outline active" data-sort="hot">Top Rated</button>
+          <button type="button" class="cyber-btn cyber-btn-outline" data-sort="new">Newest</button>
+          <button type="button" class="cyber-btn cyber-btn-outline" id="resetDataBtn" title="Restore starter threads">Reset Feed</button>
+        </div>
+      </div>
+
+      <div class="channel-bar" id="categoryFilters" role="group" aria-label="Filter posts by game genre">
+        <button type="button" class="channel-chip active" data-category="all">// All</button>
+        <button type="button" class="channel-chip" data-category="Cyberpunk & RPG"># Cyberpunk &amp; RPG</button>
+        <button type="button" class="channel-chip" data-category="Arena & FPS"># Arena &amp; FPS</button>
+        <button type="button" class="channel-chip" data-category="Synthwave & Indie"># Synthwave &amp; Indie</button>
+        <button type="button" class="channel-chip" data-category="Rigs & Setups"># Rigs &amp; Setups</button>
+      </div>
+    </section>
+
+    <!-- Feed Header -->
+    <div class="feed-header">
+      <h2 class="feed-title" id="feedHeading">All Transmissions</h2>
+      <span class="small-note text-light-muted">Protocols: Respect players &bull; Tag spoilers &bull; Credit creators</span>
+    </div>
+
+    <!-- Thread Cards Rendered by app.js -->
+    <div id="postsContainer" class="posts-stack" aria-live="polite"></div>
+  </main>
+
+  <!-- Native Instant Modal for Creating Posts -->
+  <dialog id="createPostModal" class="cyber-dialog" aria-labelledby="createPostModalLabel">
+    <div class="cyber-modal">
+      <div class="modal-head">
+        <h2 class="text-cyan modal-heading" id="createPostModalLabel">// NEW GRID TRANSMISSION</h2>
+        <button type="button" class="close-dialog-btn" id="closePostModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="newPostForm" class="modal-form">
+        <div class="field-group">
+          <label for="postAuthor" class="field-label">Handle / Username</label>
+          <input type="text" class="cyber-input" id="postAuthor" placeholder="e.g. NeonRunner_99" required maxlength="30">
+        </div>
+        <div class="field-group">
+          <label for="postCategory" class="field-label">Channel</label>
+          <select class="cyber-input" id="postCategory" required>
+            <option value="Cyberpunk & RPG"># Cyberpunk &amp; RPG</option>
+            <option value="Arena & FPS"># Arena &amp; FPS</option>
+            <option value="Synthwave & Indie"># Synthwave &amp; Indie</option>
+            <option value="Rigs & Setups"># Rigs &amp; Setups</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="postTitle" class="field-label">Transmission Title</label>
+          <input type="text" class="cyber-input" id="postTitle" placeholder="Give your thread a clear headline..." required maxlength="120">
+        </div>
+        <div class="field-group">
+          <label for="postBody" class="field-label">Message Log</label>
+          <textarea class="cyber-input" id="postBody" rows="4" placeholder="Share your review, build specs, or squad story..." required maxlength="1200"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="cyber-btn cyber-btn-outline" id="cancelPostModalBtn">Cancel</button>
+          <button type="submit" class="cyber-btn cyber-btn-primary">Publish to Grid</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="cyber-footer">
+    <div class="grid-container footer-wrap">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" height="28" aria-hidden="true">
+        <span class="text-light-muted">THE GRID // Cyberpunk &amp; Synthwave Gaming Community</span>
+      </div>
+      <nav aria-label="Footer Navigation" class="footer-links">
+        <a href="index.html" class="text-cyan">Home</a>
+        <a href="about.html" class="text-light-muted">About</a>
+        <a href="services.html" class="text-light-muted">Services</a>
+        <a href="faq.html" class="text-light-muted">FAQ</a>
+        <a href="contact.html" class="text-light-muted">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Lightweight bridge for modal & dropdown auto-close -->
+  <script>
+    window.bootstrap = {
+      Modal: {
+        getInstance: function (el) {
+          return { hide: function () { if (el && el.close) el.close(); } };
+        }
+      }
+    };
+    (function () {
+      const dialog = document.getElementById('createPostModal');
+      const openBtn = document.getElementById('openPostModalBtn');
+      const closeBtn = document.getElementById('closePostModalBtn');
+      const cancelBtn = document.getElementById('cancelPostModalBtn');
+      if (openBtn && dialog) openBtn.addEventListener('click', () => dialog.showModal());
+      if (closeBtn && dialog) closeBtn.addEventListener('click', () => dialog.close());
+      if (cancelBtn && dialog) cancelBtn.addEventListener('click', () => dialog.close());
+
+      const navDropdown = document.querySelector('.nav-dropdown');
+      document.addEventListener('click', function (e) {
+        if (navDropdown && !navDropdown.contains(e.target)) {
+          navDropdown.removeAttribute('open');
+        }
+      });
+    })();
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
