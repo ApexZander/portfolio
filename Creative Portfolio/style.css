@@ -1,5 +1,3 @@
-
-
 /* Color Palette */
 :root {
 --background: #0D1510;
@@ -781,3 +779,239 @@ transform: none;
 
 }
 
+/* ========================================
+CREATIVE WORKS PAGE
+======================================== */
+
+/* Finished 3D Artwork */
+.creative-render {
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.creative-render img {
+aspect-ratio: auto;
+max-height: 600px;
+object-fit: contain;
+}
+
+/* Storyboard Carousel */
+.storyboard-carousel {
+background: var(--background);
+border: 1px solid var(--gold);
+border-radius: 5px;
+padding: 20px 55px 45px;
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.storyboard-carousel img {
+width: 100%;
+height: clamp(220px, 45vw, 500px);
+aspect-ratio: auto;
+object-fit: contain;
+background: var(--background);
+}
+
+.storyboard-carousel .photo-button:hover img {
+transform: none;
+}
+
+.storyboard-caption {
+text-align: center;
+color: var(--gold);
+font-size: 14px;
+margin-top: 15px;
+margin-bottom: 0;
+}
+
+.storyboard-carousel .carousel-control-prev,
+.storyboard-carousel .carousel-control-next {
+width: 45px;
+opacity: 1;
+}
+
+.storyboard-carousel .carousel-control-prev-icon,
+.storyboard-carousel .carousel-control-next-icon {
+background-color: var(--light-panel);
+border: 1px solid var(--gold);
+border-radius: 5px;
+background-size: 55%;
+width: 35px;
+height: 45px;
+}
+
+.storyboard-carousel .carousel-indicators {
+bottom: 5px;
+}
+
+.storyboard-carousel .carousel-indicators button {
+background-color: var(--gold);
+}
+
+/* Creative Writing Cover */
+.story-cover {
+background: radial-gradient(ellipse, #302027, var(--background));
+border: 1px solid var(--gold);
+border-radius: 5px;
+padding: 50px 20px;
+}
+
+.story-cover i {
+color: #D88B8B;
+font-size: 65px;
+}
+
+.story-cover h3 {
+font-size: clamp(35px, 6vw, 65px);
+color: var(--text);
+letter-spacing: 5px;
+}
+
+.story-cover p {
+margin-bottom: 10px;
+}
+
+/* Music Composition Cards */
+.music-card {
+background: var(--light-panel);
+border: 1px solid var(--gold);
+border-radius: 5px;
+padding: 30px 20px;
+height: 100%;
+text-align: center;
+transition: 0.25s ease;
+}
+
+.music-icon {
+display: block;
+color: var(--gold);
+font-size: 60px;
+margin-bottom: 15px;
+}
+
+.music-card h4 {
+font-size: 23px;
+color: var(--text);
+}
+
+.music-status {
+display: inline-block;
+background: var(--background);
+color: var(--gold);
+border: 1px solid var(--gold);
+border-radius: 4px;
+padding: 8px 15px;
+font-size: 13px;
+margin-top: 10px;
+}
+
+/* Copyright and Project Notices */
+.creative-note {
+background: var(--background);
+border-left: 3px solid var(--gold);
+padding: 15px;
+font-size: 14px;
+font-style: italic;
+color: var(--muted);
+}
+
+.creative-note i {
+color: var(--gold);
+margin-right: 8px;
+}
+
+/* Hover Effects */
+@media (hover: hover) {
+
+.music-card:hover {
+transform: translateY(-5px);
+background: #31563E;
+box-shadow: 0 0 18px rgba(121, 217, 163, 0.25);
+}
+
+}
+
+/* Mobile Adjustments */
+@media (max-width: 767px) {
+
+.storyboard-carousel {
+padding: 10px 40px 40px;
+}
+
+.storyboard-carousel .carousel-control-prev,
+.storyboard-carousel .carousel-control-next {
+width: 35px;
+}
+
+.storyboard-carousel .carousel-control-prev-icon,
+.storyboard-carousel .carousel-control-next-icon {
+width: 28px;
+height: 35px;
+}
+
+.story-cover {
+padding: 30px 15px;
+}
+
+.music-card {
+padding: 20px 15px;
+}
+
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+.music-card {
+transition: none;
+}
+
+.music-card:hover {
+transform: none;
+}
+
+}
+
+/* ========================================
+HOMEPAGE FINAL UPDATES
+======================================== */
+
+/* Additional Software Colors */
+
+.maya {
+color: #39BFC4;
+}
+
+.photoshop {
+color: #31A8FF;
+}
+
+.figma {
+color: #A259FF;
+}
+
+.wordpress {
+color: #8AC9E8;
+}
+
+/* Featured Project Images */
+
+.project-image {
+aspect-ratio: 16 / 9;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 10px;
+overflow: hidden;
+}
+
+.project-image img {
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+
+.project-image i {
+font-size: 65px;
+}
